@@ -1,0 +1,271 @@
+{{personalDetailsForm.value|json}}
+<mat-stepper linear>
+
+
+    <!--step 1:personel details-->
+    <mat-step [stepControl]="personalDetailsForm">
+        <form [formGroup]="personalDetailsForm">
+            <ng-template matStepLabel>Personal Details</ng-template>
+           <mat-form-field appearance="fill">
+                <mat-label>Name</mat-label>
+                     <input matInput formControlName="name">
+               <mat-error *ngIf="personalDetailsForm.get('name')?.hasError('required')">
+                     Name is required.
+            </mat-error>    
+            </mat-form-field>
+
+                       <mat-form-field>
+                <mat-label>Email</mat-label>
+                     <input matInput formControlName="email">
+               <mat-error 
+               *ngIf="personalDetailsForm.get('')">
+                     Email is required.
+            </mat-error>    
+            </mat-form-field>
+
+                 <mat-form-field>
+                <mat-label>Phone</mat-label>
+                     <input matInput formControlName="phone">
+
+                     <mat-error *ngIf="personalDetailsForm.get('phone')?.hasError('required')">
+                            Phone is required value
+                     </mat-error>
+               <mat-error *ngIf="personalDetailsForm.get('phone')?.dirty && 
+                                  personalDetailsForm.get('phone')?.hasError('inValidPhoneNumber')">
+                     {{personalDetailsForm.get('phone')?.errors?.['inValidPhoneNumber']}}
+            </mat-error>    
+            </mat-form-field>
+
+                 <mat-form-field>
+                <mat-label>Date of Birth</mat-label>
+                     <input
+                     [matDatepicker]="dobpicker"
+                      matInput formControlName="dob">
+                        <mat-datepicker-toggle matSuffix [for]="dobpicker"></mat-datepicker-toggle>
+                        <mat-datepicker #dobpicker></mat-datepicker>
+                  <mat-error *ngIf="personalDetailsForm.get('dob')?.hasError('required')">
+                            Date of birth  is required value
+                     </mat-error>
+                     <mat-error *ngIf="personalDetailsForm.get('dob')?.dirty && 
+                     personalDetailsForm.get('dob')?.hasError('invalidValidDateOfBirth')">
+                     {{personalDetailsForm.get('dob')?.errors?.['invalidValidDateOfBirth']}}
+                     </mat-error>
+
+
+
+
+            </mat-form-field>
+
+         <mat-form-field>
+            <mat-label>
+                Gender
+            </mat-label>
+            <mat-select formControlName="gender">
+                <mat-option value="female">Female</mat-option>
+                <mat-option value="male">Male</mat-option>
+                <mat-option value="Others">Others</mat-option>
+
+
+            </mat-select>
+         </mat-form-field>
+            
+
+                  <mat-form-field>
+            <mat-label>
+                Marital Status
+            </mat-label>
+            <mat-select formControlName="maritalstatus">
+                <mat-option value="single">single</mat-option>
+                <mat-option value="married">Married</mat-option>
+                <mat-option value="others">Others</mat-option>
+
+
+            </mat-select>
+         </mat-form-field>
+
+        <button mat mat-raised-button matStepperNext type="button" color="primary">Next</button>
+
+        </form>
+    </mat-step>
+
+
+
+    <!--step 2 :document upload Form-->
+<mat-step [stepControl]="DocumentUPloadForm">
+<form [formGroup]="DocumentUPloadForm">
+    <ng-template matStepLabel>Document Upload</ng-template>
+           
+    
+    <mat-form-field appearance="fill">
+                <mat-label>Pan Number</mat-label>
+                     <input matInput formControlName="pan">
+               <mat-error *ngIf="DocumentUPloadForm.get('pan')?.hasError('required')">
+                     Pan Number is required.
+            </mat-error> 
+            <mat-error
+            *ngIf="DocumentUPloadForm.get('pan')?.hasError('invalidPanCard') && 
+            DocumentUPloadForm.get('pan')?.dirty">
+            {{DocumentUPloadForm.get('pan')?.errors?.['invalidPanCard']}}
+
+
+            </mat-error>   
+            </mat-form-field>
+
+           <mat-form-field appearance="fill">
+                <mat-label>Aadhar Number</mat-label>
+                     <input matInput formControlName="adhar">
+               <mat-error *ngIf="DocumentUPloadForm.get('adhar')?.hasError('required')">
+                    Aadhar Number is required.
+            </mat-error>    
+                           <mat-error *ngIf="DocumentUPloadForm.get('adhar')?.hasError('invalidAdharNumber')">
+                            {{DocumentUPloadForm.get('adhar')?.errors?.['invalidAdharNumber']}}
+                    
+            </mat-error>    
+
+            </mat-form-field>
+
+        <button mat-raised-button  matStepperPrevious type="button"   color="primary">Back</button>
+        <button mat-raised-button  matStepperNext  type="button" color="primary">Next</button>
+
+</form>
+</mat-step>
+       <!--step3: Address form-->  
+
+           <mat-step [stepControl]="addressDetailForm">
+    <form [formGroup]="addressDetailForm">
+        <ng-template matStepLabel>Address Details</ng-template>
+        <div class="row">
+            <div class="col-md-6">
+                <h3>permanent Address</h3>
+                <div formGroupName="permanentAddress">
+<mat-form-field>
+    <mat-label>Address line 1</mat-label>
+    <input type="text" matInput formControlName="addressline1">
+    <mat-error *ngIf="addressDetailForm.get('permanentAddress.addressline1')?.hasError('required')">
+     Address line 1 is required field
+    </mat-error>
+</mat-form-field>
+
+
+
+<mat-form-field>
+    <mat-label>Address line 2</mat-label>
+    <input type="text" matInput formControlName="addressline2">
+    <mat-error *ngIf="addressDetailForm.get('permanentAddress.addressline2')?.hasError('required')">
+     Address line 2 is required field
+    </mat-error>
+</mat-form-field>
+
+<mat-form-field>
+    <mat-label>city</mat-label>
+    <input type="text" matInput formControlName="city">
+    <mat-error *ngIf="addressDetailForm.get('permanentAddress.city')?.hasError('required')">
+     city is required field
+    </mat-error>
+</mat-form-field>
+
+<mat-form-field>
+    <mat-label>state</mat-label>
+    <input type="text" matInput formControlName="state">
+    <mat-error *ngIf="addressDetailForm.get('permanentAddress.state')?.hasError('required')">
+     state is required field
+    </mat-error>
+</mat-form-field>
+
+
+<mat-form-field>
+    <mat-label>pincode</mat-label>
+    <input type="text" matInput formControlName="pincode">
+    <mat-error *ngIf="addressDetailForm.get('permanentAddress.pincode')?.hasError('required')">
+     state is required field
+    </mat-error>
+</mat-form-field>
+
+<mat-form-field>
+    <mat-label>country</mat-label>
+    <input type="text" matInput formControlName="country">
+    <mat-select>
+    <mat-option *ngFor="let country of CountriesArr"[value]="country.country">
+        {{country.country}}
+    </mat-option>
+    </mat-select>
+</mat-form-field>
+
+                </div>
+                </div>
+
+                <div class="col-md-6">
+                                    <h3>current Address</h3>
+
+                <div formGroupName="currentAddress">
+<mat-form-field>
+    <mat-label>Address line 1</mat-label>
+    <input type="text" matInput formControlName="addressline1">
+    <mat-error *ngIf="addressDetailForm.get('currentAddress.addressline1')?.hasError('required')">
+     Address line 1 is required field
+    </mat-error>
+</mat-form-field>
+
+
+<mat-form-field>
+    <mat-label>Address line 2</mat-label>
+    <input type="text" matInput formControlName="addressline2">
+    <mat-error *ngIf="addressDetailForm.get('currentAddress.addressline2')?.hasError('required')">
+     Address line 2 is required field
+    </mat-error>
+</mat-form-field>
+
+<mat-form-field>
+    <mat-label>city</mat-label>
+    <input type="text" matInput formControlName="city">
+    <mat-error *ngIf="addressDetailForm.get('currentAddress.city')?.hasError('required')">
+     city is required field
+    </mat-error>
+</mat-form-field>
+
+<mat-form-field>
+    <mat-label>state</mat-label>
+    <input type="text" matInput formControlName="state">
+    <mat-error *ngIf="addressDetailForm.get('currentAddress.state')?.hasError('required')">
+     state is required field
+    </mat-error>
+</mat-form-field>
+
+
+<mat-form-field>
+    <mat-label>pincode</mat-label>
+    <input type="text" matInput formControlName="pincode">
+    <mat-error *ngIf="addressDetailForm.get('currentAddress.pincode')?.hasError('required')">
+     state is required field
+    </mat-error>
+</mat-form-field>
+
+<mat-form-field>
+    <mat-label>country</mat-label>
+    <input type="text" matInput formControlName="country">
+    <mat-select>
+    <mat-option *ngFor="let country of CountriesArr"[value]="country.country">
+        {{country.country}}
+    </mat-option>
+    <mat-error *ngIf="addressDetailForm.get('currentAddress.country')?.hasError('required')">
+
+    </mat-error>
+    </mat-select>
+</mat-form-field>
+        <button mat-raised-button  matStepperPrevious type="button"   color="primary" class="mr-3">Back</button>
+        <button mat-raised-button  matStepperNext  type="button" color="primary">Next</button>
+
+
+
+</div>
+
+                </div>
+        </div>
+    </form>
+
+</mat-step>
+
+
+
+
+</mat-stepper>
